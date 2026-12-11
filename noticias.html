@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noticias y deportes · Jean Marie Vianney Hafashimana</title>
+<meta name="description" content="Titulares de actualidad en español y catalán, y noticias de LaLiga, Premier League y Champions League.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6F5; --surface:#FFFFFF; --ink:#13242B; --muted:#55666C;
+  --accent:#0E6B66; --accent-soft:#DCEDEA; --sun:#C98A12; --line:#D5DFDD;
+  --display:"Literata",Georgia,"Times New Roman",serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0F1A1E; --surface:#16252B; --ink:#E6EEEC; --muted:#9DB0B0;
+    --accent:#4FB8AE; --accent-soft:#1D3A3B; --sun:#E5B04A; --line:#284047;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none}
+nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}
+nav a:hover,nav a.on{color:var(--accent)}
+
+.cabeza{padding:52px 0 28px}
+.kicker{color:var(--accent);font-weight:600;letter-spacing:.02em;font-size:.95rem;margin:0 0 10px}
+.cabeza h1{font-size:clamp(1.9rem,4vw,2.8rem)}
+.cabeza p{color:var(--muted);max-width:40em;margin:14px 0 0}
+
+/* Pestañas */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 24px}
+.tab{font:600 .95rem var(--body);padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.tab:hover{border-color:var(--accent)}
+
+/* Directos */
+.directos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:28px}
+.directo{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:600}
+.directo:hover{border-color:var(--accent)}
+.directo small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.punto{width:10px;height:10px;border-radius:50%;background:#C8372D;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,#C8372D 20%,transparent)}
+.punto.verde{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+h2.sub{font-size:1.3rem;margin:0 0 12px}
+
+/* Fuentes */
+.fuentes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;padding-bottom:56px}
+.fuente{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column}
+.fuente.dep{border-top-color:var(--sun)}
+.fuente header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.fuente h3{font-size:1.1rem}
+.fuente header a{font-size:.85rem;text-decoration:none;white-space:nowrap}
+.fuente ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.fuente li{border-top:1px solid var(--line);padding:10px 0}
+.fuente li:first-child{border-top:0;padding-top:2px}
+.fuente li a{color:var(--ink);text-decoration:none;font-weight:500;line-height:1.35;display:block}
+.fuente li a:hover{color:var(--accent);text-decoration:underline}
+.fuente time{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.estado{color:var(--muted);font-size:.95rem;margin:0}
+.esqueleto{height:14px;border-radius:6px;background:var(--accent-soft);margin:12px 0;animation:lat 1.2s ease-in-out infinite}
+@keyframes lat{50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.esqueleto{animation:none}}
+
+.nota{font-size:.88rem;color:var(--muted);border-left:3px solid var(--sun);padding-left:12px;margin:0 0 40px;max-width:46em}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">Jean Marie Vianney H.</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="./#sobre-mi">Sobre mí</a></li>
+        <li><a href="./#proyectos">Proyectos</a></li>
+        <li><a href="./#articulos">Artículos</a></li>
+        <li><a href="noticias.html" class="on" aria-current="page">Noticias</a></li>
+        <li><a href="./#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="cabeza">
+    <p class="kicker">Actualidad</p>
+    <h1>Noticias y deportes</h1>
+    <p>Los últimos titulares de medios en español y en catalán, y la actualidad de LaLiga, la Premier League y la Champions League. Cada titular abre la noticia original en su medio.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab" role="tab" data-sec="es" aria-selected="true">Noticias en español</button>
+    <button class="tab" role="tab" data-sec="ca" aria-selected="false">Notícies en català</button>
+    <button class="tab" role="tab" data-sec="dep" aria-selected="false">Deportes</button>
+  </div>
+
+  <h2 class="sub">En directo</h2>
+  <div class="directos" id="directos"></div>
+
+  <h2 class="sub">Últimos titulares</h2>
+  <div class="fuentes" id="fuentes" aria-live="polite"></div>
+
+  <p class="nota">Los partidos de LaLiga, Premier League y Champions en directo solo se pueden ver en las plataformas con derechos (Movistar Plus+, DAZN…). Aquí se enlazan las noticias y los resúmenes oficiales gratuitos de cada competición.</p>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> Jean Marie Vianney Hafashimana · Tarragona</div></footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ======== CONFIGURACIÓN: añade, quita o cambia fuentes aquí ======== */
+  var SECCIONES = {
+    es: {
+      directos: [
+        { n:"Canal 24 horas", d:"RTVE · en directo", url:"https://www.rtve.es/play/videos/directo/canales-lineales/24h/" },
+        { n:"Euronews en español", d:"En directo", url:"https://es.euronews.com/live" },
+        { n:"France 24 Español", d:"En directo", url:"https://www.france24.com/es/en-vivo" },
+        { n:"DW Español", d:"En directo", url:"https://www.dw.com/es/live-tv/channel-spanish" }
+      ],
+      fuentes: [
+        { n:"El País", web:"https://elpais.com", rss:"https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada" },
+        { n:"20minutos", web:"https://www.20minutos.es", rss:"https://www.20minutos.es/rss/" },
+        { n:"elDiario.es", web:"https://www.eldiario.es", rss:"https://www.eldiario.es/rss/" },
+        { n:"Europa Press", web:"https://www.europapress.es", rss:"https://www.europapress.es/rss/rss.aspx" }
+      ]
+    },
+    ca: {
+      directos: [
+        { n:"3/24", d:"3Cat · en directe", url:"https://www.3cat.cat/3cat/directes/324/" },
+        { n:"TV3", d:"3Cat · en directe", url:"https://www.3cat.cat/3cat/directes/tv3/" },
+        { n:"Catalunya Ràdio", d:"En directe", url:"https://www.3cat.cat/3cat/directes/catalunya-radio/" }
+      ],
+      fuentes: [
+        { n:"VilaWeb", web:"https://www.vilaweb.cat", rss:"https://www.vilaweb.cat/feed/" },
+        { n:"Ara", web:"https://www.ara.cat", rss:"https://www.ara.cat/rss/" },
+        { n:"Nació Digital", web:"https://www.naciodigital.cat", rss:"https://www.naciodigital.cat/rss/" }
+      ]
+    },
+    dep: {
+      directos: [
+        { n:"LaLiga", d:"Resúmenes oficiales", url:"https://www.youtube.com/@LaLiga/videos", verde:true },
+        { n:"Premier League", d:"Resúmenes oficiales", url:"https://www.youtube.com/@premierleague/videos", verde:true },
+        { n:"UEFA Champions League", d:"Resúmenes oficiales", url:"https://www.uefa.com/uefachampionsleague/", verde:true },
+        { n:"Clasificaciones", d:"LaLiga EA Sports", url:"https://www.laliga.com/laliga-easports/clasificacion", verde:true }
+      ],
+      fuentes: [
+        { n:"LaLiga · Marca", web:"https://www.marca.com/futbol/primera-division.html", rss:"https://e00-marca.uecdn.es/rss/futbol/primera-division.xml", dep:true },
+        { n:"Premier League · Marca", web:"https://www.marca.com/futbol/premier-league.html", rss:"https://e00-marca.uecdn.es/rss/futbol/premier-league.xml", dep:true },
+        { n:"Champions · Marca", web:"https://www.marca.com/futbol/champions-league.html", rss:"https://e00-marca.uecdn.es/rss/futbol/champions-league.xml", dep:true },
+        { n:"AS · Portada", web:"https://as.com", rss:"https://feeds.as.com/mrss-s/pages/as/site/as.com/portada", dep:true },
+        { n:"Mundo Deportivo", web:"https://www.mundodeportivo.com", rss:"https://www.mundodeportivo.com/rss/home.xml", dep:true }
+      ]
+    }
+  };
+  var MAX_TITULARES = 6;
+  var CACHE_MIN = 10;
+  /* =================================================================== */
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function seguro(u){ return /^https?:\/\//i.test(u||"") ? u : "#"; }
+  function limpiar(t){ var d=document.createElement("div"); d.innerHTML=t||""; return (d.textContent||"").trim(); }
+
+  function fecha(s, lang){
+    var d = new Date(s); if(isNaN(d)) return "";
+    var min = Math.round((Date.now()-d)/60000);
+    if(min < 60) return (lang==="ca"?"fa ":"hace ") + Math.max(min,1) + " min";
+    if(min < 1440) return (lang==="ca"?"fa ":"hace ") + Math.round(min/60) + " h";
+    return d.toLocaleDateString(lang==="ca"?"ca-ES":"es-ES",{day:"numeric",month:"short"});
+  }
+
+  function leerCache(k){
+    try{ var v=JSON.parse(sessionStorage.getItem(k)); if(v && Date.now()-v.t < CACHE_MIN*60000) return v.items; }catch(e){}
+    return null;
+  }
+  function guardarCache(k,items){ try{ sessionStorage.setItem(k, JSON.stringify({t:Date.now(),items:items})); }catch(e){} }
+
+  // 1º rss2json (convierte RSS a JSON y permite CORS); 2º proxy AllOrigins + lectura XML
+  function viaRss2json(rss){
+    return fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j.status!=="ok" || !j.items || !j.items.length) throw new Error("rss2json");
+        return j.items.map(function(i){ return {t:i.title, l:i.link, f:i.pubDate}; });
+      });
+  }
+  function viaAllOrigins(rss){
+    return fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(rss))
+      .then(function(r){ if(!r.ok) throw new Error("allorigins"); return r.text(); })
+      .then(function(txt){
+        var x = new DOMParser().parseFromString(txt,"text/xml");
+        var nodos = [].slice.call(x.querySelectorAll("item, entry"));
+        if(!nodos.length) throw new Error("vacío");
+        return nodos.map(function(n){
+          function g(sel){ var e=n.querySelector(sel); return e ? e.textContent : ""; }
+          var l = g("link"); if(!l){ var a=n.querySelector("link[href]"); l=a?a.getAttribute("href"):""; }
+          return {t:g("title"), l:l.trim(), f:g("pubDate")||g("updated")||g("published")};
+        });
+      });
+  }
+  function cargarFeed(rss){
+    var c = leerCache("rss:"+rss); if(c) return Promise.resolve(c);
+    return viaRss2json(rss).catch(function(){ return viaAllOrigins(rss); })
+      .then(function(items){ items = items.slice(0,MAX_TITULARES); guardarCache("rss:"+rss,items); return items; });
+  }
+
+  var dirEl = document.getElementById("directos"), fuEl = document.getElementById("fuentes");
+  var actual = null;
+
+  function pintar(sec){
+    actual = sec;
+    var S = SECCIONES[sec];
+    dirEl.innerHTML = S.directos.map(function(d){
+      return '<a class="directo" href="'+esc(seguro(d.url))+'" target="_blank" rel="noopener">'+
+        '<span class="punto'+(d.verde?' verde':'')+'" aria-hidden="true"></span>'+
+        '<span>'+esc(d.n)+'<small>'+esc(d.d)+'</small></span></a>';
+    }).join("");
+
+    fuEl.innerHTML = "";
+    S.fuentes.forEach(function(f){
+      var art = document.createElement("article");
+      art.className = "fuente"+(f.dep?" dep":"");
+      art.innerHTML = '<header><h3>'+esc(f.n)+'</h3><a href="'+esc(seguro(f.web))+'" target="_blank" rel="noopener">Ver web ↗</a></header>'+
+        '<div class="cuerpo"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>';
+      fuEl.appendChild(art);
+      var cuerpo = art.querySelector(".cuerpo");
+      cargarFeed(f.rss).then(function(items){
+        if(actual!==sec) return;
+        cuerpo.innerHTML = '<ul>'+items.map(function(i){
+          return '<li><a href="'+esc(seguro(i.l))+'" target="_blank" rel="noopener">'+esc(limpiar(i.t))+'</a>'+
+            '<time>'+esc(fecha(i.f, sec))+'</time></li>';
+        }).join("")+'</ul>';
+      }).catch(function(){
+        if(actual!==sec) return;
+        cuerpo.innerHTML = '<p class="estado">'+(sec==="ca"?"No s'han pogut carregar els titulars ara mateix. ":"No se han podido cargar los titulares ahora mismo. ")+
+          '<a href="'+esc(seguro(f.web))+'" target="_blank" rel="noopener">'+(sec==="ca"?"Obre la web":"Abrir la web")+'</a>.</p>';
+      });
+    });
+  }
+
+  var tabs = [].slice.call(document.querySelectorAll(".tab"));
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      tabs.forEach(function(o){ o.setAttribute("aria-selected", o===t ? "true":"false"); });
+      try{ history.replaceState(null,"","#"+t.dataset.sec); }catch(e){}
+      pintar(t.dataset.sec);
+    });
+  });
+
+  var inicial = (location.hash||"").slice(1);
+  if(!SECCIONES[inicial]) inicial = "es";
+  tabs.forEach(function(o){ o.setAttribute("aria-selected", o.dataset.sec===inicial ? "true":"false"); });
+  pintar(inicial);
+})();
+</script>
+</body>
+</html>
