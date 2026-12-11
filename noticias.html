@@ -107,15 +107,16 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <button class="tab" role="tab" data-sec="es" aria-selected="true">Noticias en español</button>
     <button class="tab" role="tab" data-sec="ca" aria-selected="false">Notícies en català</button>
     <button class="tab" role="tab" data-sec="dep" aria-selected="false">Deportes</button>
+    <button class="tab" role="tab" data-sec="af" aria-selected="false">TV África</button>
   </div>
 
   <h2 class="sub">En directo</h2>
   <div class="directos" id="directos"></div>
 
-  <h2 class="sub">Últimos titulares</h2>
+  <h2 class="sub" id="tit-titulares">Últimos titulares</h2>
   <div class="fuentes" id="fuentes" aria-live="polite"></div>
 
-  <p class="nota">Los partidos de LaLiga, Premier League y Champions en directo solo se pueden ver en las plataformas con derechos (Movistar Plus+, DAZN…). Aquí se enlazan las noticias y los resúmenes oficiales gratuitos de cada competición.</p>
+  <p class="nota">En abierto y gratis: La 1 y Teledeporte (RTVE) emiten los partidos de la Selección Española, la final de la Copa del Rey y la final de la Champions; GOL Play ofrece un partido de Primera División por jornada. El resto de LaLiga, Premier y Champions solo se ve en plataformas de pago. Cada canal se abre en su web oficial; algunos pueden no verse desde fuera de su país.</p>
 </main>
 
 <footer><div class="wrap">© <span id="year"></span> Jean Marie Vianney Hafashimana · Tarragona</div></footer>
@@ -154,6 +155,9 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     },
     dep: {
       directos: [
+        { n:"La 1", d:"RTVE · Selección, Copa del Rey, final Champions", url:"https://www.rtve.es/play/videos/directo/canales-lineales/la-1/" },
+        { n:"Teledeporte", d:"RTVE · en directo", url:"https://www.rtve.es/play/videos/directo/canales-lineales/teledeporte/" },
+        { n:"GOL Play", d:"Pluto TV · 1 partido de Primera por jornada", url:"https://pluto.tv/" },
         { n:"LaLiga", d:"Resúmenes oficiales", url:"https://www.youtube.com/@LaLiga/videos", verde:true },
         { n:"Premier League", d:"Resúmenes oficiales", url:"https://www.youtube.com/@premierleague/videos", verde:true },
         { n:"UEFA Champions League", d:"Resúmenes oficiales", url:"https://www.uefa.com/uefachampionsleague/", verde:true },
@@ -166,6 +170,15 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         { n:"AS · Portada", web:"https://as.com", rss:"https://feeds.as.com/mrss-s/pages/as/site/as.com/portada", dep:true },
         { n:"Mundo Deportivo", web:"https://www.mundodeportivo.com", rss:"https://www.mundodeportivo.com/rss/home.xml", dep:true }
       ]
+    },
+    af: {
+      directos: [
+        { n:"Rwanda TV (RTV)", d:"RBA · Rwanda", url:"https://www.rba.co.rw/tv" },
+        { n:"KC2", d:"RBA · Rwanda", url:"https://www.rba.co.rw/kc2" },
+        { n:"CRTV", d:"Télé, News et Sport · Cameroun", url:"https://crtv.cm/" },
+        { n:"RTNC", d:"RD Congo", url:"https://www.rtnc.cd/" }
+      ],
+      fuentes: []
     }
   };
   var MAX_TITULARES = 6;
@@ -234,6 +247,7 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     }).join("");
 
     fuEl.innerHTML = "";
+    document.getElementById("tit-titulares").hidden = !S.fuentes.length;
     S.fuentes.forEach(function(f){
       var art = document.createElement("article");
       art.className = "fuente"+(f.dep?" dep":"");
